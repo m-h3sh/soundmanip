@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soundmanip"
+version = "0.1.0"
+description = "Audio-conditioned VLA for sound budgetting and audio-based planning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "soundmanip" }]
+dependencies = [
+
+]
+
+[project.optional-dependencies]
+
+policy = [
+  "lerobot-policy-pi05-audio @ file:policies/lerobot_policy_pi05_audio",
+]
+dev = [
+  "ruff",
+  "pytest",
+]
+
+[tool.setuptools.packages.find]
+include = ["soundmanip*"]

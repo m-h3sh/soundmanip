@@ -1,0 +1,26 @@
+# Evaluating one LIBERO-Spatial task with the published pi0.5 checkpoint.
+# lerobot-eval --config_path=configs/eval_pi05_libero_spatial.yaml
+#
+# policy.path is loaded as weights + config.json. The other policy fields
+# override that checkpoint (n_action_steps=10 matches the published LIBERO eval;
+# float32 is required on the V100s, which have no bfloat16).
+
+policy:
+  path: lerobot/pi05_libero_finetuned
+  n_action_steps: 10
+  dtype: float32
+  device: cuda
+
+env:
+  type: libero
+  task: libero_spatial
+  task_ids: [0]
+  max_parallel_tasks: 1
+
+eval:
+  batch_size: 1
+  n_episodes: 1
+
+seed: 1000
+job_name: pi05_libero_spatial_task0
+output_dir: /storage/projects/arun_balajee/soundmanip/data/eval_logs/pi05_libero_spatial_task0

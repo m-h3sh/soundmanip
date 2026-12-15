@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets
+.env
+.env.*
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Experiment outputs (real logs and weights live in ../../data)
+outputs/
+runs/
+wandb/
+trackio/
+data/
+datasets/
+checkpoints/
+envs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.mp4
+*.log
+slurm-*.out
+*.err
+
+# Jupyter
+.ipynb_checkpoints/

@@ -16,8 +16,13 @@ policies/
 
 ### 1. Conda Environment
 
+(replace `<project>` with the project root, e.g.
+`/storage/projects/<prof>/soundmanip`)
+
 ```bash
 module load conda/base
+source "$(conda info --base)/etc/profile.d/conda.sh"
+
 mamba env create -p <project>/envs/lr_env \
   -f <project>/envs/lr_env.yml
 conda activate <project>/envs/lr_env
@@ -26,8 +31,10 @@ conda activate <project>/envs/lr_env
 ### 2. PyTorch
 
 ```bash
-pip install --index-url https://download.pytorch.org/whl/cu118 torch torchvision
-pip install --index-url https://download.pytorch.org/whl/cpu torchcodec
+pip install --index-url https://download.pytorch.org/whl/cu126 \
+  torch==2.10.0 torchvision==0.25.0
+pip install --index-url https://download.pytorch.org/whl/cpu \
+  torchcodec==0.10.0
 ```
 
 ### 3. Install LeRobot
@@ -36,13 +43,39 @@ pip install --index-url https://download.pytorch.org/whl/cpu torchcodec
 CMAKE_POLICY_VERSION_MINIMUM=3.5 pip install 'lerobot[training,pi,libero,evaluation]'
 ```
 
-### 4. HF Hub authentication
+### 4. Hugging Face
+LeRobot already installs `huggingface_hub`. If `hf` is missing:
+
+```bash
+pip install -U "huggingface_hub[cli]"
+```
+
+Log in:
 
 ```bash
 hf auth login
+hf auth whoami
 ```
 
-Accept the license for `google/paligemma-3b-pt-224` on the Hub with that same account. The eval downloads its tokenizer from there.
+Accept the license for `google/paligemma-3b-pt-224` on the Hub with that same account.
+
+### 5. Download HF assets
+
+In case the compute nodes cannot reach the network.
+
+```bash
+export HF_HUB_CACHE=<project>/data/hf_home/hub
+mkdir -p "$HF_HUB_CACHE"
+
+# Policy, tokenizer
+hf download lerobot/pi05_libero_finetuned
+hf download google/paligemma-3b-pt-224
+
+# LIBERO MuJoCo meshes/scenes
+LIBERO_ASSETS=<project>/envs/lr_env/lib/python3.12/site-packages/libero/libero/assets
+hf download lerobot/libero-assets --repo-type dataset --local-dir "$LIBERO_ASSETS"
+test -f "$LIBERO_ASSETS/scenes/libero_tabletop_base_style.xml"
+```
 
 ## Eval $\pi_{0.5}$
 

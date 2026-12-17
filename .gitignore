@@ -24,7 +24,8 @@ venv/
 .mypy_cache/
 .coverage
 htmlcov/
-
+envs/**/.cache/
+envs/**/.preview/
 # Experiment outputs (real logs and weights live in ../../data)
 outputs/
 runs/
@@ -33,7 +34,6 @@ trackio/
 data/
 datasets/
 checkpoints/
-envs/
 *.ckpt
 *.pt
 *.pth

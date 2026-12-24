@@ -1,0 +1,35 @@
+# Eval SmolVLA base on the local SO-101 tabletop EnvHub env.
+
+policy:
+  path: lerobot/smolvla_base
+  device: cuda
+  dtype: float32
+
+env:
+  type: envhub
+  task: so101_tabletop
+  hub_path: /storage/projects/arun_balajee/soundmanip/code/soundmanip/envs/so101_tabletop
+  trust_remote_code: true
+  max_parallel_tasks: 1
+  make_env_kwargs:
+    episode_length: 900
+    instruction: "Put all the cubes in the green box."
+    # smolvla_base expects 3 image keys, SO-101 only has 2 MJCF cameras.
+    cameras:
+      front: front
+      wrist: wrist_cam
+      front_dup: front
+
+eval:
+  batch_size: 1
+  n_episodes: 3
+  use_async_envs: false
+
+rename_map:
+  observation.images.front: observation.images.camera1
+  observation.images.wrist: observation.images.camera2
+  observation.images.front_dup: observation.images.camera3
+
+seed: 1000
+job_name: smolvla_so101_tabletop
+output_dir: /storage/projects/arun_balajee/soundmanip/data/eval_logs/smolvla_so101_tabletop

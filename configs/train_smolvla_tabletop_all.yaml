@@ -1,0 +1,60 @@
+# Finetune SmolVLA base on the so101-tabletop-all dataset.
+
+policy:
+  path: lerobot/smolvla_base
+  device: cuda
+  dtype: float32
+  push_to_hub: false
+  empty_cameras: 0
+  freeze_vision_encoder: true
+  train_expert_only: true
+  use_amp: false
+  input_features: "null"
+  n_action_steps: 15
+
+dataset:
+  repo_id: local/so101-tabletop-all
+  root: /storage/projects/arun_balajee/soundmanip/data/datasets/so101-tabletop-all
+
+# Dataset cams are front/wrist, smolvla_base calls them camera1/camera2.
+rename_map:
+  observation.images.front: observation.images.camera1
+  observation.images.wrist: observation.images.camera2
+
+batch_size: 32
+steps: 30000
+log_freq: 200
+save_checkpoint: true
+save_freq: 5000
+env_eval_freq: 5000
+num_workers: 4
+seed: 1000
+
+# Eval while training, on seeds 1000-1009
+env:
+  type: envhub
+  task: so101_tabletop
+  hub_path: /storage/projects/arun_balajee/soundmanip/code/soundmanip/envs/so101_tabletop
+  trust_remote_code: true
+  max_parallel_tasks: 1
+  make_env_kwargs:
+    episode_length: 1800
+    observation_height: 480
+    observation_width: 640
+    instruction: "Put all the cubes in the green box."
+    cameras:
+      front: front
+      wrist: wrist_cam
+
+eval:
+  batch_size: 1
+  n_episodes: 10
+  use_async_envs: false
+
+trackio:
+  enable: true
+  project: soundmanip
+  push_to_hub: false
+
+job_name: smolvla_tabletop_all
+output_dir: /storage/projects/arun_balajee/soundmanip/data/train/smolvla_tabletop_all
